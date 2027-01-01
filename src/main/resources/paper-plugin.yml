@@ -1,0 +1,40 @@
+name: RookLogs
+version: "${version}"
+main: io.github.theonx.rooklogs.RookLogs
+description: Stores what Rook and Polar flag and punish, and lists it in game
+author: TheoNX
+api-version: "1.21.11"
+folia-supported: true
+dependencies:
+  server:
+    Rook:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PolarLoader:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PolarLogs:
+      load: BEFORE
+      required: false
+      join-classpath: false
+permissions:
+  rooklogs.rook:
+    description: See what Rook flagged and punished
+    default: op
+  rooklogs.polar:
+    description: See what Polar flagged and punished
+    default: op
+  rooklogs.status:
+    description: See the database's state with /ac logs status
+    default: op
+  rooklogs.webhook:
+    description: Test how large a file each webhook takes with /ac logs webhook check
+    default: op
+  rooklogs.import:
+    description: Copy the history of PolarLogs with /ac logs import polarlogs
+    default: op
+  rooklogs.reload:
+    description: Read the config files again with /ac logs reload
+    default: op

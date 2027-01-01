@@ -1,0 +1,65 @@
+# RookLogs
+# The server's name and the database only change with a restart.
+
+# The name of this server in its entries and posts. Empty: server-name of Rook's config.yml, or "server" without Rook.
+# Give every server of a network its own.
+server-name: ""
+
+database:
+  # sqlite: a file in this folder, for one server. Needs no setup
+  # mariadb, mysql or postgresql: for several servers, which then share one history
+  type: sqlite
+
+  # Everything below is for mariadb, mysql and postgresql. The database has to exist, the tables are created.
+  host: localhost
+  # 0: the usual one, 3306 for mariadb and mysql, 5432 for postgresql
+  port: 0
+  database: rooklogs
+  username: rooklogs
+  password: ""
+  # Refuse a connection that is not encrypted. The certificate is not checked.
+  require-tls: false
+
+# How many days entries are kept. 0: forever
+keep:
+  flags: 90
+  punishments: 0
+
+# The words in front of "logs" that list the entries of all anticheats, such as /ac logs. []: none,
+# which leaves the commands for admins to /rook logs
+# A word that another plugin uses is left to it. Changes with a restart.
+commands: [anticheat, ac]
+# The word behind /rook, for the case that another plugin uses /rook logs
+rook-command: logs
+
+# What is stored of Polar, if it is installed. Apply a change with /ac logs reload.
+polar:
+  # auto: everything, but what the plugin PolarLogs on this server stores already
+  # always: everything, also beside PolarLogs
+  # off: nothing
+  store: auto
+
+# Posts in Discord. A kind without a webhook is off. Apply changes with /ac logs reload.
+# post: auto only posts what Rook does not post itself, see webhooks.yml of Rook,
+# or PolarLogs. on: always, off: never
+# webhook: "https://discord.com/api/webhooks/...". Keep it secret, anyone who has it can post
+# ping: the ids of roles, in quotes, such as ["123456789012345678"]
+discord:
+  punishments:
+    post: auto
+    webhook: ""
+    ping: []
+    # ban, kick, mute, warning, other and disconnect, which is Rook ending a broken or faked connection
+    types: [ban, kick, mute, warning, other]
+    # Also those of LiteBans, AdvancedBan and the server, which often post themselves.
+    other-plugins: false
+  # What staff see in chat. The alerts of a player within 15 seconds are one post.
+  alerts:
+    post: auto
+    webhook: ""
+    ping: []
+  # The recording of a punishment is added to its post. This webhook is for all others.
+  recordings:
+    post: auto
+    webhook: ""
+    ping: []

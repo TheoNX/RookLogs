@@ -1,0 +1,105 @@
+# RookLogs messages, in MiniMessage
+# The colours are tags: <mark>, <name>, <label>, <body>, <divider>, <on>, <off> and <notice>.
+# A line can use the placeholders it has here. A missing line is taken from the default.
+
+prefix: "<mark><bold>♜ Logs</bold><divider> » "
+# Of /polar logs, where the same tags are the colours of Polar.
+polar-prefix: "<mark><bold>Polar Logs</bold><divider> » "
+
+error:
+  unknown-player: "<prefix><off>No entries of <player>"
+  unknown-filter: "<prefix><off>Unknown filter: <value>"
+  invalid-filter: "<prefix><off>Invalid <filter>: <value>"
+  other-side: "<prefix><off>You cannot see entries of <side>"
+  not-connected: "<prefix><off>The database is not connected"
+  busy: "<prefix><off>Too many searches at once, try again"
+  failed: "<prefix><off>Failed to search, see the console"
+  polar-usage: '<prefix><off>Usage: /polar logs \<player> [filters]'
+
+list:
+  title: "<prefix><name><player> <divider><sides>"
+  all: "<label>All <count>"
+  side: "<label><side> <count>"
+  # The one that is shown now.
+  selected: "<mark><underlined><button></underlined>"
+  separator: "<divider> | "
+  empty: "<body>No entries found"
+  flag: "<divider><time> <body>[<side>] <name><check> <body>VL[<mark><level><body>]"
+  flag-without-level: "<divider><time> <body>[<side>] <name><check>"
+  repeated: "<line> <divider>×<count>"
+  punishment: "<divider><time> <body>[<side>] <off><bold><kind></bold> <name><reason>"
+  hidden: "<body><count> mitigations and flags without an alert are hidden <mark>[show]"
+  pages: "<previous><divider> Page <name><page> <next>"
+  previous: "<mark>[«]"
+  next: "<mark>[»]"
+  no-page: "<divider>[-]"
+
+hover:
+  time: "<label>Time: <name><value>"
+  kind: "<label>Type: <name><value>"
+  check: "<label>Check: <name><value>"
+  level: "<label>Level: <name><value>"
+  reason: "<label>Reason: <name><value>"
+  details: "<label>Details: <name><value>"
+  command: "<label>Command: <name><value>"
+  source: "<label>Plugin: <name><value>"
+  issued-by: "<label>By: <name><value>"
+  duration: "<label>Duration: <name><value>"
+  server: "<label>Server: <name><value>"
+  client: "<label>Client: <name><value>"
+  ping: "<label>Ping: <name><value>ms"
+  hidden: "<body>None of these alerted staff"
+  open: "<mark>Click to list every flag of this check"
+
+overview:
+  title: "<prefix><label>Overview of <name><player>"
+  last-seen: "<label>Last entry: <name><time>"
+  punishments: "<label>Last punishments:"
+  no-punishments: "<label>No punishments"
+  checks: "<label>Checks:"
+  no-checks: "<label>No flags"
+  check: "<divider>- <body>[<side>] <name><check> <divider>×<count>, <time>"
+  more: "<divider>and <count> more"
+
+status:
+  database: "<prefix><name><place><divider>: <state><divider>, <label><waiting> waiting, <dropped> dropped"
+  ready: "<on>connected"
+  connecting: "<off>not connected"
+  too-old: "<off>changed by a newer RookLogs, nothing is stored"
+  closed: "<off>closed"
+  rook: "<divider>- <label>Rook: <state>"
+  rook-failed: "<off>entries are missing, see the console"
+  rook-stored: "<on>stored"
+  polar: "<divider>- <label>Polar: <state>"
+  polar-waiting: "<off>waiting until it has started"
+  polar-failed: "<off>not stored, see the console"
+  polar-off: "<divider>not stored, off in config.yml"
+  polar-stored: "<on>stored"
+  polar-stored-by-polarlogs: "<on>stored by PolarLogs<divider>, what it leaves out is stored here"
+  posts: "<divider>- <label><kind>: <state>"
+  posts-of-polar: "<divider>- <label><kind> of Polar: <state>"
+  posts-on: "<on>posted to Discord"
+  posts-off: "<divider>off"
+  posts-posted-by-rook: "<divider>off, Rook posts them itself"
+  posts-posted-by-polarlogs: "<divider>posted by PolarLogs, what it leaves out is posted here"
+  posts-no-webhook: "<divider>off, no webhook is set"
+  posts-refused: "<off>off, Discord refused the webhook"
+  limit: "<divider>- <label>Webhook <webhook>: <name>files up to <size> MiB<divider>, learned <time>"
+  no-limit: "<divider>- <label>Webhook <webhook>: <name>files up to 100 MiB are tried"
+
+webhook:
+  none: "<prefix><off>No webhook is set in config.yml"
+  checking: "<prefix><body>Testing webhook <webhook>, this takes about a minute"
+  busy: "<prefix><off>Webhook <webhook> is tested already or was refused by Discord"
+  failed: "<prefix><off>Failed to test webhook <webhook>, see the console"
+
+import:
+  started: "<prefix><body>Copying the history of PolarLogs, the server can go on"
+  busy: "<prefix><off>The history is being copied already"
+  progress: "<prefix><body><done> of <total> entries done"
+  done: "<prefix><on>Copied <imported> of <total> entries<divider>, the others are here already or too old"
+  failed: "<prefix><off>Failed to copy the history: <reason>"
+
+reload:
+  done: "<prefix><on>Reloaded the messages, the Discord posts and what is stored of Polar"
+  failed: "<prefix><off>Failed to read config.yml: <reason>"
